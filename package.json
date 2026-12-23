@@ -1,0 +1,14 @@
+{
+  "name": "chainlink-cre-migration-lint",
+  "version": "0.1.0",
+  "description": "Zero-dependency linter flagging retired Chainlink Automation v1.x/v2.1 interfaces, registries, and unauthenticated CRE IReceiver.onReport handlers.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node scripts/validate.mjs",
+    "lint": "node src/lint.mjs"
+  }
+}
