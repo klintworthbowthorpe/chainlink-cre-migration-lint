@@ -1,0 +1,22 @@
+{
+  "updatedAt": "2026-12-23",
+  "sunsetTimeline": {
+    "automationV21Testnet": "2026-06-24",
+    "automationV1x": "2026-06-30",
+    "automationV21Mainnet": "2026-07-31"
+  },
+  "legacyInterfaces": [
+    { "match": "AutomationCompatibleInterface", "label": "AutomationCompatibleInterface (retired v1/v2.1)", "fix": "Migrate to CRE IReceiver / AutomationReceiver.sol bridge." },
+    { "match": "KeeperCompatibleInterface", "label": "KeeperCompatibleInterface (retired v1)", "fix": "Replace legacy keeper interface with CRE IReceiver workflow target." },
+    { "match": "checkUpkeep(", "label": "checkUpkeep() callback", "fix": "Move condition evaluation into a CRE Cron/Log trigger workflow (TS/Go WASM)." },
+    { "match": "performUpkeep(", "label": "performUpkeep() callback", "fix": "Deliver signed reports via IReceiver.onReport(bytes metadata, bytes report)." },
+    { "match": "@chainlink/contracts/src/v0.8/automation/", "label": "Legacy Automation Solidity import", "fix": "Replace with CRE Receiver / KeystoneForwarder consumer interface." }
+  ],
+  "retiredRegistryPatterns": [
+    { "match": "automation_registry_v2_1", "label": "Retired Automation v2.1 registry reference", "fix": "Decommission v2.1 registry config; migrate to CRE workflow deployment." },
+    { "match": "keeper_registry", "label": "Retired Keeper registry reference", "fix": "Remove legacy keeper registry address and LINK upkeep funding assumptions." },
+    { "match": "link_auto_fund", "label": "Legacy LINK upkeep auto-fund script", "fix": "Remove obsolete LINK upkeep refill cron after migrating to CRE." },
+    { "match": "automation-ondemand", "label": "Deprecated automation-ondemand CI reference", "fix": "Replace with CRE simulation & unit tests in GitHub Actions." },
+    { "match": "i_automation_registry", "label": "Hardcoded Automation v2.1 registry var", "fix": "Replace with verified CRE forwarder address and workflowId." }
+  ]
+}
